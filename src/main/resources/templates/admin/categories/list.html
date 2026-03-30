@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(~{::title}, ~{::section})}"
+      lang="vi">
+<head>
+    <title>Danh mục – Admin</title>
+</head>
+<body>
+<section>
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">Danh sách Danh mục</h4>
+            <p class="text-muted mb-0 small"
+               th:text="${#lists.size(categories)} + ' danh mục'">0 danh mục</p>
+        </div>
+        <a href="/admin/categories/new" class="btn btn-success">
+            <i class="bi bi-plus-lg"></i> Thêm danh mục
+        </a>
+    </div>
+
+    <div class="admin-card">
+        <div class="admin-card-header">
+            <span class="admin-card-title"><i class="bi bi-tags me-2"></i>Tất cả danh mục</span>
+            <input type="search" class="form-control form-control-sm" style="width:200px;"
+                   placeholder="Tìm nhanh..."
+                   oninput="filterTable(this.value)">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table admin-table mb-0" id="catTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tên danh mục</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày tạo</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(categories)}">
+                        <td colspan="5" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>Chưa có danh mục nào
+                        </td>
+                    </tr>
+                    <tr th:each="cat, stat : ${categories}">
+                        <td class="text-muted small" th:text="${stat.count}">1</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div style="width:36px;height:36px;border-radius:8px;background:#f0fdf4;
+                                            display:flex;align-items:center;justify-content:center;
+                                            color:#198754;font-size:1rem;">
+                                    <i class="bi bi-tag"></i>
+                                </div>
+                                <span class="fw-semibold" th:text="${cat.categoryName}">Tên DM</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span th:if="${cat.isActive}"
+                                  class="badge badge-active rounded-pill px-3">Hoạt động</span>
+                            <span th:unless="${cat.isActive}"
+                                  class="badge badge-inactive rounded-pill px-3">Tắt</span>
+                        </td>
+                        <td class="text-muted small"
+                            th:text="${cat.createdAt != null ?
+                                       #temporals.format(cat.createdAt,'dd/MM/yyyy') : '—'}">
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <a th:href="@{/admin/categories/{id}/edit(id=${cat.categoryId})}"
+                                   class="btn btn-outline-primary btn-sm" title="Sửa">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form th:action="@{/admin/categories/{id}/delete(id=${cat.categoryId})}"
+                                      method="post" style="display:inline">
+                                    <button type="submit"
+                                            class="btn btn-outline-danger btn-sm btn-delete"
+                                            title="Xóa">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<script>
+function filterTable(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('#catTable tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+</script>
+</body>
+</html>

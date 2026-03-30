@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(~{::title}, ~{::section})}"
+      lang="vi">
+<head>
+    <title>Sản phẩm – Admin</title>
+</head>
+<body>
+<section>
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">Danh sách Sản phẩm</h4>
+            <p class="text-muted mb-0 small"
+               th:text="${#lists.size(products)} + ' sản phẩm'">0 sản phẩm</p>
+        </div>
+        <a href="/admin/products/new" class="btn btn-primary">
+            <i class="bi bi-plus-lg"></i> Thêm sản phẩm
+        </a>
+    </div>
+
+    <div class="admin-card">
+        <!-- Search bar nhỏ -->
+        <div class="admin-card-header">
+            <span class="admin-card-title"><i class="bi bi-box-seam me-2"></i>Tất cả sản phẩm</span>
+            <input type="search" id="searchInput" class="form-control form-control-sm"
+                   style="width:220px;" placeholder="Tìm nhanh..."
+                   oninput="filterTable(this.value)">
+        </div>
+
+        <div class="table-responsive">
+            <table class="table admin-table mb-0" id="productTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Sản phẩm</th>
+                        <th>Danh mục</th>
+                        <th>Giá (₫)</th>
+                        <th>Kho</th>
+                        <th>Trạng thái</th>
+                        <th>Ngày tạo</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="8" class="text-center text-muted py-4">
+                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>Chưa có sản phẩm nào
+                        </td>
+                    </tr>
+                    <tr th:each="p, stat : ${products}">
+                        <td class="text-muted small" th:text="${stat.count}">1</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <img th:if="${p.imageUrl != null and p.imageUrl != ''}"
+                                     th:src="${p.imageUrl}"
+                                     width="44" height="44"
+                                     style="object-fit:cover;border-radius:8px;border:1px solid #e5e7eb"
+                                     onerror="this.src='https://via.placeholder.com/44x44?text=?'">
+                                <div th:unless="${p.imageUrl != null and p.imageUrl != ''}"
+                                     style="width:44px;height:44px;border-radius:8px;background:#f3f4f6;
+                                            display:flex;align-items:center;justify-content:center;color:#9ca3af;">
+                                    <i class="bi bi-image"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-semibold" th:text="${p.productName}">Tên SP</div>
+                                    <div class="text-muted small"
+                                         th:if="${p.description != null}"
+                                         th:text="${#strings.abbreviate(p.description, 40)}"></div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-secondary bg-opacity-10 text-secondary"
+                                  th:if="${p.category != null}"
+                                  th:text="${p.category.categoryName}">—</span>
+                            <span class="text-muted small" th:unless="${p.category != null}">—</span>
+                        </td>
+                        <td class="fw-semibold text-danger"
+                            th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}">0</td>
+                        <td>
+                            <span th:text="${p.stockQuantity != null ? p.stockQuantity : '—'}">—</span>
+                        </td>
+                        <td>
+                            <span th:if="${p.isActive}"
+                                  class="badge badge-active rounded-pill px-3">Hoạt động</span>
+                            <span th:unless="${p.isActive}"
+                                  class="badge badge-inactive rounded-pill px-3">Tắt</span>
+                        </td>
+                        <td class="text-muted small"
+                            th:text="${p.createdAt != null ? #temporals.format(p.createdAt, 'dd/MM/yyyy') : '—'}">
+                        </td>
+                        <td class="text-center">
+                            <div class="d-flex justify-content-center gap-2">
+                                <a th:href="@{/admin/products/{id}/edit(id=${p.productId})}"
+                                   class="btn btn-outline-primary btn-sm"
+                                   title="Sửa">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <form th:action="@{/admin/products/{id}/delete(id=${p.productId})}"
+                                      method="post" style="display:inline">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm btn-delete"
+                                            title="Xóa">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<script>
+function filterTable(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('#productTable tbody tr').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+}
+</script>
+</body>
+</html>

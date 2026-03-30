@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0d6efd 0%, #0dcaf0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .login-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .login-header {
+            background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+            border-radius: 16px 16px 0 0;
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        .login-header i { font-size: 3rem; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5 col-lg-4">
+            <div class="card login-card">
+                <!-- Header -->
+                <div class="login-header">
+                    <i class="bi bi-shop-window"></i>
+                    <h3 class="mt-2 mb-0 fw-bold">Shop</h3>
+                    <small class="opacity-75">Chào mừng bạn trở lại!</small>
+                </div>
+
+                <!-- Body -->
+                <div class="card-body p-4">
+
+                    <!-- Thông báo lỗi đăng nhập -->
+                    <div th:if="${param.error}" class="alert alert-danger d-flex align-items-center">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        Tên đăng nhập hoặc mật khẩu không đúng.
+                    </div>
+
+                    <!-- Thông báo đăng xuất thành công -->
+                    <div th:if="${param.logout}" class="alert alert-success d-flex align-items-center">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        Bạn đã đăng xuất thành công.
+                    </div>
+
+                    <!-- Form đăng nhập -->
+                    <form th:action="@{/login}" method="post">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label fw-semibold">
+                                <i class="bi bi-person"></i> Tên đăng nhập
+                            </label>
+                            <input type="text"
+                                   id="username"
+                                   name="username"
+                                   class="form-control form-control-lg"
+                                   placeholder="Nhập tên đăng nhập..."
+                                   autofocus
+                                   required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label fw-semibold">
+                                <i class="bi bi-lock"></i> Mật khẩu
+                            </label>
+                            <div class="input-group">
+                                <input type="password"
+                                       id="password"
+                                       name="password"
+                                       class="form-control form-control-lg"
+                                       placeholder="Nhập mật khẩu..."
+                                       required>
+                                <button class="btn btn-outline-secondary" type="button"
+                                        onclick="togglePassword()">
+                                    <i class="bi bi-eye" id="eyeIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+                        </button>
+                    </form>
+
+                    <!-- Gợi ý tài khoản mặc định -->
+                    <div class="mt-4 p-3 bg-light rounded">
+                        <small class="text-muted">
+                            <strong><i class="bi bi-info-circle"></i> Tài khoản mặc định:</strong><br>
+                            👤 <code>user</code> / <code>123456</code><br>
+                            🔑 <code>admin</code> / <code>admin123</code>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function togglePassword() {
+        const pw = document.getElementById('password');
+        const eye = document.getElementById('eyeIcon');
+        if (pw.type === 'password') {
+            pw.type = 'text';
+            eye.className = 'bi bi-eye-slash';
+        } else {
+            pw.type = 'password';
+            eye.className = 'bi bi-eye';
+        }
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

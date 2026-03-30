@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{admin/layout :: layout(~{::title}, ~{::section})}"
+      lang="vi">
+<head>
+    <title>Dashboard – Admin</title>
+</head>
+<body>
+<section>
+    <div class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h4 class="fw-bold mb-1">Dashboard</h4>
+            <p class="text-muted mb-0 small">Tổng quan hệ thống</p>
+        </div>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card" style="background: linear-gradient(135deg,#0d6efd,#6610f2);">
+                <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+                <div>
+                    <div class="stat-value" th:text="${totalProducts}">0</div>
+                    <div class="stat-label">Sản phẩm</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="background: linear-gradient(135deg,#198754,#20c997);">
+                <div class="stat-icon"><i class="bi bi-tags"></i></div>
+                <div>
+                    <div class="stat-value" th:text="${totalCategories}">0</div>
+                    <div class="stat-label">Danh mục</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card" style="background: linear-gradient(135deg,#fd7e14,#ffc107);">
+                <div class="stat-icon"><i class="bi bi-shop"></i></div>
+                <div>
+                    <div class="stat-value">—</div>
+                    <div class="stat-label">Đơn hàng hôm nay</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick links -->
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="admin-card p-4 d-flex align-items-center gap-4">
+                <div style="width:56px;height:56px;border-radius:14px;background:#eff6ff;
+                            display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#0d6efd;">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Quản lý Sản phẩm</h6>
+                    <p class="text-muted small mb-2">Thêm, sửa, xóa sản phẩm</p>
+                    <a href="/admin/products" class="btn btn-primary btn-sm">
+                        <i class="bi bi-arrow-right"></i> Đi tới
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="admin-card p-4 d-flex align-items-center gap-4">
+                <div style="width:56px;height:56px;border-radius:14px;background:#f0fdf4;
+                            display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#198754;">
+                    <i class="bi bi-tags"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-1">Quản lý Danh mục</h6>
+                    <p class="text-muted small mb-2">Thêm, sửa, xóa danh mục</p>
+                    <a href="/admin/categories" class="btn btn-success btn-sm">
+                        <i class="bi bi-arrow-right"></i> Đi tới
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
